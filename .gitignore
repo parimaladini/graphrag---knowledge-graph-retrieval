@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/
+eval/data/
+*.log
+.claude/launch.json
+.claude/settings.local.json

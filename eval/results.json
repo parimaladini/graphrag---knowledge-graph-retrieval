@@ -1,0 +1,47 @@
+{
+  "dataset": "HotpotQA",
+  "split": "test",
+  "questions": 300,
+  "paragraphs": 2960,
+  "k": 5,
+  "headline_metric": "Share with both needed paragraphs in the top 5",
+  "date": "2026-12-28",
+  "systems": [
+    {
+      "name": "Standard RAG (vector)",
+      "graph": false,
+      "headline": 0.7466666666666667,
+      "recall": 0.865,
+      "answer_in_context": 0.8201438848920863,
+      "bridge": 0.6949152542372882,
+      "comparison": 0.9375,
+      "median_ms": 15
+    },
+    {
+      "name": "Vector + re-ranker",
+      "graph": false,
+      "headline": 0.7633333333333333,
+      "recall": 0.8716666666666667,
+      "answer_in_context": 0.8273381294964028,
+      "bridge": 0.711864406779661,
+      "comparison": 0.953125,
+      "median_ms": 400
+    },
+    {
+      "name": "GraphRAG",
+      "graph": true,
+      "headline": 0.9066666666666666,
+      "recall": 0.9483333333333334,
+      "answer_in_context": 0.9316546762589928,
+      "bridge": 0.885593220338983,
+      "comparison": 0.984375,
+      "median_ms": 1126
+    }
+  ],
+  "gain": {
+    "points": 0.15999999999999992,
+    "low": 0.10666666666666667,
+    "high": 0.21,
+    "relative": 0.2142857142857142
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphRAG demo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 23 16 8l8 15' fill='none' stroke='%230b6e63' stroke-width='3'/><circle cx='8' cy='23' r='4' fill='%230b6e63'/><circle cx='16' cy='8' r='4' fill='%23a85b00'/><circle cx='24' cy='23' r='4' fill='%230b6e63'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>GraphRAG</h1>
+    <p id="status" class="muted" role="status">Loading</p>
+  </header>
+
+  <div class="layout">
+    <main>
+      <form id="ask" class="ask">
+        <label for="question">Ask a question about the documents</label>
+        <div class="ask-row">
+          <input id="question" name="question" autocomplete="off" minlength="3" maxlength="1000" required
+                 placeholder="Who supervised the founder of Halden Robotics?">
+          <button class="primary" type="submit">Ask</button>
+        </div>
+        <label class="inline" for="count">Sources each side may use
+          <select id="count"><option>2</option><option selected>3</option><option>5</option><option>8</option></select>
+        </label>
+        <div id="examples" class="examples" aria-label="Example questions"></div>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section id="results" hidden aria-live="polite">
+        <div class="compare">
+          <article id="graph-result" class="panel graph-side"></article>
+          <article id="vector-result" class="panel vector-side"></article>
+        </div>
+
+        <section class="panel">
+          <h2>Knowledge graph for this answer</h2>
+          <p class="muted">Lines are facts taken from the retrieved text. Select a name to highlight its facts.</p>
+          <div id="graph" class="graph"></div>
+          <details><summary>Show the facts as a list</summary><ul id="facts" class="facts"></ul></details>
+        </section>
+
+        <section class="panel">
+          <h2>How GraphRAG found it</h2>
+          <div id="plan"></div>
+        </section>
+      </section>
+    </main>
+
+    <aside>
+      <section class="panel">
+        <h2>Documents</h2>
+        <ul id="documents" class="documents"></ul>
+        <button id="sample" type="button">Load sample documents</button>
+        <details>
+          <summary>Add your own</summary>
+          <form id="upload">
+            <label for="file">File (.txt, .md or .pdf)</label>
+            <input id="file" type="file" accept=".txt,.md,.pdf" required>
+            <button type="submit">Upload file</button>
+          </form>
+          <form id="paste">
+            <label for="title">Title</label>
+            <input id="title" maxlength="200" required>
+            <label for="text">Text</label>
+            <textarea id="text" rows="5" required></textarea>
+            <button type="submit">Add text</button>
+          </form>
+        </details>
+        <p id="doc-message" class="muted" role="status"></p>
+      </section>
+
+      <section class="panel" id="benchmark" hidden>
+        <h2>Measured accuracy</h2>
+        <div id="benchmark-body"></div>
+      </section>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
